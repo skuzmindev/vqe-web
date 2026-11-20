@@ -146,12 +146,33 @@ def check(scenario_id, spec):
     )
 
 
+def test_busy_server_refuses():
+    # With every slot taken, a simulation request must get a 503, not queue forever.
+    import anyio
+    from app import main
+
+    saved = main.SIM_SLOTS, main.SIM_WAIT_S
+    # Zero slots = all taken. (An anyio semaphore can't be acquired outside a loop.)
+    main.SIM_SLOTS, main.SIM_WAIT_S = anyio.Semaphore(0), 0.05
+    try:
+        r = client.post("/api/scenarios/1q_z/vqe", json={"x0": [0.1]})
+        assert r.status_code == 503, r.text
+        assert r.headers["retry-after"] == "10"
+    finally:
+        main.SIM_SLOTS, main.SIM_WAIT_S = saved
+    # The slot comes back after each request, so a run of requests still succeeds.
+    for _ in range(3):
+        r = client.post("/api/scenarios/1q_z/vqe", json={"x0": [0.1]})
+        assert r.status_code == 200, r.text
+
+
 if __name__ == "__main__":
     by_id = test_scenarios()
     test_validation()
     test_fake_simulators_are_shared()
     test_readout_error_and_seed()
-    print("metadata + validation + simulator sharing + readout/seed OK\n")
+    test_busy_server_refuses()
+    print("metadata + validation + simulator sharing + readout/seed + busy cap OK\n")
     for scenario_id in CASES:
         check(scenario_id, by_id[scenario_id])
     print("\nAll checks passed.")

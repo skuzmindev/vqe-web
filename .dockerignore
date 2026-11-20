@@ -1,0 +1,11 @@
+# Build context is the repo root. Keep host builds out: a macOS node_modules
+# copied over the one `npm ci` installed would break the frontend stage.
+.git
+.venv
+**/__pycache__
+**/node_modules
+frontend/.next
+frontend/out
+backend/static
+**/.env
+**/*.png

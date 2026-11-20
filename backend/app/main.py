@@ -11,10 +11,12 @@ of seconds — a landscape sweep runs four simulators at every point.
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 from typing import Sequence
 
-from fastapi import FastAPI, HTTPException
+import anyio
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 
 from . import scenarios as sc
@@ -35,6 +37,35 @@ from .schemas import (
 FRONTEND_DIR = Path(__file__).resolve().parents[1] / "static"
 
 app = FastAPI(title="VQE Simulation API", version="2.0.0")
+
+# Simulations are CPU-bound, so running more at once than there are cores only
+# slows every one down. Set SIM_CONCURRENCY to the host's core count.
+SIM_SLOTS = anyio.Semaphore(int(os.environ.get("SIM_CONCURRENCY", "2")))
+SIM_WAIT_S = 30
+
+
+async def simulation_slot():
+    """Queue briefly for a free slot, then refuse rather than pile up.
+
+    Async on purpose: a waiting request parks on the event loop instead of
+    holding one of the threadpool threads that static files are served from.
+    """
+    try:
+        with anyio.fail_after(SIM_WAIT_S):
+            await SIM_SLOTS.acquire()
+    except TimeoutError:
+        raise HTTPException(
+            status_code=503,
+            detail="Server busy, try again shortly",
+            headers={"Retry-After": "10"},
+        ) from None
+    try:
+        yield
+    finally:
+        SIM_SLOTS.release()
+
+
+simulation = [Depends(simulation_slot)]
 
 
 def get_scenario(scenario_id: str) -> sc.Scenario:
@@ -111,7 +142,7 @@ def list_scenarios() -> list[dict]:
     ]
 
 
-@app.post("/api/scenarios/{scenario_id}/evaluate", response_model=EvaluateResponse)
+@app.post("/api/scenarios/{scenario_id}/evaluate", response_model=EvaluateResponse, dependencies=simulation)
 def evaluate(scenario_id: str, body: EvaluateRequest) -> dict:
     scenario = get_scenario(scenario_id)
     coefficient = validate(scenario, body.params, body.coefficient)
@@ -128,7 +159,7 @@ def evaluate(scenario_id: str, body: EvaluateRequest) -> dict:
     }
 
 
-@app.post("/api/scenarios/{scenario_id}/landscape", response_model=LandscapeResponse)
+@app.post("/api/scenarios/{scenario_id}/landscape", response_model=LandscapeResponse, dependencies=simulation)
 def landscape(scenario_id: str, body: LandscapeRequest) -> dict:
     scenario = get_scenario(scenario_id)
     coefficient = validate(scenario, body.fixed_params, body.coefficient)
@@ -152,14 +183,14 @@ def landscape(scenario_id: str, body: LandscapeRequest) -> dict:
     }
 
 
-@app.post("/api/scenarios/{scenario_id}/vqe", response_model=VqeResponse)
+@app.post("/api/scenarios/{scenario_id}/vqe", response_model=VqeResponse, dependencies=simulation)
 def vqe(scenario_id: str, body: VqeRequest) -> dict:
     scenario = get_scenario(scenario_id)
     coefficient = validate(scenario, body.x0, body.coefficient)
     return sc.run_vqe(scenario, body.x0, coefficient)
 
 
-@app.post("/api/scenarios/{scenario_id}/histogram", response_model=HistogramResponse)
+@app.post("/api/scenarios/{scenario_id}/histogram", response_model=HistogramResponse, dependencies=simulation)
 def histogram(scenario_id: str, body: HistogramRequest) -> dict:
     scenario = get_scenario(scenario_id)
     coefficient = validate(scenario, body.params, body.coefficient)

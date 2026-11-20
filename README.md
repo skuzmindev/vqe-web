@@ -1,7 +1,6 @@
 # VQE Explorer
 
-Interactive frontend for the VQE experiment scripts in [`vqe/`](vqe/). Runs
-locally only.
+Interactive frontend for the VQE experiment scripts in [`vqe/`](vqe/).
 
 - **`vqe/`** — the experiment scripts. They remain runnable standalone
   (`python vqe/vqe_1q_z_noise.py` still writes its PNGs) and stay the single
@@ -35,6 +34,24 @@ cd frontend && npm run build && cp -r out ../backend/static
 
 The backend then serves the dashboard itself at <http://localhost:8000>, and the
 dev proxy is no longer involved.
+
+## Docker
+
+One image serves both the page and the API (build from the repo root):
+
+```bash
+docker build -f backend/Dockerfile -t vqe .
+```
+
+```bash
+docker run -p 8000:8000 -e SIM_CONCURRENCY=2 vqe
+```
+
+`SIM_CONCURRENCY` (default 2) is how many simulation requests run at once; set
+it to the host's core count. Further requests wait up to 30s for a slot, then
+get `503` with `Retry-After`. The API has no auth and no rate limiting, so if
+you expose it publicly put a proxy in front that rate-limits per IP. Expect
+~800 MB for the image and ~300 MB of RAM for the one worker.
 
 ## Check the backend
 
