@@ -25,7 +25,7 @@ from typing import Callable, Sequence
 # before that happens so importing them never tries to open a window.
 os.environ.setdefault("MPLBACKEND", "Agg")
 
-# Make the repo root importable so `vqe.*` resolves when uvicorn runs from backend/.
+# Make the repo root importable so `vqe.*` resolves wherever the app or tests run from.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import numpy as np  # noqa: E402
@@ -457,7 +457,7 @@ def histogram(
     """Measurement-outcome probabilities: exact plus mean/std over repeated shot runs.
 
     Shot counts and repetitions come from each script's own hardcoded values and
-    are echoed back so the frontend can label the chart.
+    are returned so the dashboard can label the chart.
     """
     ansatz, ctx = _prepare(scenario, coefficient)
     sims = simulators(scenario.id)

@@ -1,91 +1,66 @@
 # VQE Explorer
 
-Interactive frontend for the VQE experiment scripts in [`vqe/`](vqe/).
+Interactive Streamlit dashboard for the VQE experiment scripts in [`vqe/`](vqe/).
 
 - **`vqe/`** — the experiment scripts. They remain runnable standalone
   (`python vqe/vqe_1q_z_noise.py` still writes its PNGs) and stay the single
   source of truth for their own noise parameters.
-- **`backend/`** — FastAPI service that imports those scripts and exposes them
-  as JSON.
-- **`frontend/`** — Next.js dashboard.
+- **`backend/app/scenarios.py`** — adapts those scripts to one interface.
+- **`streamlit_app.py`** — the dashboard, calling `scenarios.py` in-process.
 
 ## Run it
 
-Backend (from a venv with `backend/requirements.txt` installed):
+From the repo root, in a venv:
 
 ```bash
-cd backend && ../.venv/bin/uvicorn app.main:app --port 8000
+.venv/bin/python -m pip install -r requirements.txt
 ```
-
-Frontend, with hot reload — it proxies `/api/*` to the backend in dev:
 
 ```bash
-cd frontend && npm install && npm run dev
+.venv/bin/python -m streamlit run streamlit_app.py
 ```
 
-That serves <http://localhost:3000>.
+That serves <http://localhost:8501>.
 
-To serve both from one origin instead, build the frontend to static files and
-drop them where the backend looks:
+The readout error (`0`–`25%`) is the symmetric measurement bit-flip probability.
+An empty seed is drawn per run and shown under the histogram, so any figure can
+be regenerated exactly with **Pin seed**. VQE ignores both: it optimizes the
+exact expectation and never draws shots.
 
-```bash
-cd frontend && npm run build && cp -r out ../backend/static
-```
-
-The backend then serves the dashboard itself at <http://localhost:8000>, and the
-dev proxy is no longer involved.
+Adding a scenario means adding one entry to `SCENARIOS` in
+[`backend/app/scenarios.py`](backend/app/scenarios.py); the dashboard renders its
+sliders from the parameter specs with no UI changes.
 
 ## Docker
-
-One image serves both the page and the API (build from the repo root):
 
 ```bash
 docker build -f backend/Dockerfile -t vqe .
 ```
 
 ```bash
-docker run -p 8000:8000 -e SIM_CONCURRENCY=2 vqe
+docker run -p 8000:8000 vqe
 ```
 
-`SIM_CONCURRENCY` (default 2) is how many simulation requests run at once; set
-it to the host's core count. Further requests wait up to 30s for a slot, then
-get `503` with `Retry-After`. The API has no auth and no rate limiting, so if
-you expose it publicly put a proxy in front that rate-limits per IP. Expect
-~800 MB for the image and ~300 MB of RAM for the one worker.
+It has no auth and no limit on concurrent simulations, so keep it local.
 
-## Check the backend
+## Checks
 
-Covers one scenario per calling convention, request validation, the readout
-error and seed controls, and the simulator-sharing invariant below:
+The simulation layer: one scenario per calling convention, the readout error
+and seed controls, and the simulator-sharing invariant below.
 
 ```bash
-cd backend && ../.venv/bin/python test_api.py
+cd backend && ../.venv/bin/python test_scenarios.py
 ```
 
-## API
+The dashboard, driven headlessly through every button in all 9 scenarios:
 
-| Route | Purpose |
-|---|---|
-| `GET /api/scenarios` | All 9 scenarios with parameter specs and ground energies |
-| `POST /api/scenarios/{id}/evaluate` | ⟨H⟩ at one parameter point, across all four simulators |
-| `POST /api/scenarios/{id}/landscape` | Sweep one parameter over [0, 2π] |
-| `POST /api/scenarios/{id}/vqe` | Run COBYLA, returns optimal params + iteration history |
-| `POST /api/scenarios/{id}/histogram` | Measurement probabilities, mean ± std over repeated shot batches |
-
-The three sampling routes (`evaluate`, `landscape`, `histogram`) also accept
-`readout_error` — the symmetric measurement bit-flip probability, `0.00`–`0.25`,
-defaulting to the scenario script's own constant — and `seed`, defaulting to a
-value the server draws. Both are echoed in the response, so any figure names the
-settings that produced it and can be regenerated exactly. `vqe` accepts neither:
-it optimizes the exact expectation and never draws shots.
-
-Adding a scenario means adding one entry to `SCENARIOS` in
-[`backend/app/scenarios.py`](backend/app/scenarios.py); the frontend renders its
-sliders from the returned parameter specs with no UI changes.
+```bash
+.venv/bin/python test_streamlit_app.py
+```
 
 ## Performance notes
 
-Measured on 1–2 qubit scenarios:
+Measured on 1–2 qubit scenarios (simulation only, before the move to Streamlit):
 
 | | |
 |---|---|
@@ -101,7 +76,7 @@ Two things follow from this, and both are load-bearing:
 - **Fake-backend simulators are shared across scenarios.** One
   `AerSimulator.from_backend(FakeSherbrooke)` costs ~58 MB, and Aer does not
   return that memory when released — so building one per scenario would add a
-  few hundred MB that nothing can reclaim. `test_api.py` asserts only two ever
+  few hundred MB that nothing can reclaim. `test_scenarios.py` asserts only two ever
   get built.
 - **The noisy simulator is not cached.** It depends on the request's readout
   error, and rebuilding it costs 0.4 ms (1q) / 3.0 ms (2q) against ~300 ms per
