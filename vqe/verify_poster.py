@@ -825,9 +825,12 @@ def main():
     n_fail = sum(not c["passed"] for c in CHECKS)
     print(f"\n{len(CHECKS) - n_fail} passed, {n_fail} failed, {len(CHECKS)} checks")
     print("\n| ID | Check | Measured | Expected | Result |\n|---|---|---|---|---|")
+    def cell(text):
+        return str(text).replace("|", "\\|")
+
     for c in CHECKS:
-        print(f"| {c['id']} | {c['desc']} | {c['measured']} | {c['expected']} | "
-              f"{'PASS' if c['passed'] else '**FAIL**'} |")
+        print(f"| {c['id']} | {cell(c['desc'])} | {cell(c['measured'])} | "
+              f"{cell(c['expected'])} | {'PASS' if c['passed'] else '**FAIL**'} |")
 
     if args.json:
         def hd(d):

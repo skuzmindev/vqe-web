@@ -1,0 +1,1634 @@
+{
+ "seed": 20260506,
+ "versions": {
+  "python": "3.13.18",
+  "qiskit": "2.1.2",
+  "qiskit_aer": "0.17.2",
+  "qiskit_ibm_runtime": "0.41.1",
+  "numpy": "2.3.3",
+  "scipy": "1.16.2"
+ },
+ "checks": [
+  {
+   "id": "A1.opt",
+   "item": "A1",
+   "desc": "COBYLA optimum theta* = pi, E* = -1",
+   "passed": true,
+   "measured": "theta*=3.141616, E*=-1.000000000",
+   "expected": "theta*=3.141593, E*=-1"
+  },
+  {
+   "id": "A1.exact",
+   "item": "A1",
+   "desc": "Exact P(|1>) = 1.000",
+   "passed": true,
+   "measured": "1.000000",
+   "expected": "1.000"
+  },
+  {
+   "id": "A1.ideal",
+   "item": "A1",
+   "desc": "Ideal sampled P(|1>) = 1.000 at every p",
+   "passed": true,
+   "measured": "1.0000, 1.0000, 1.0000, 1.0000",
+   "expected": "1.000"
+  },
+  {
+   "id": "A1.noisy@0.05",
+   "item": "A1",
+   "desc": "Noisy P(|0>) at p=5% within 2 std of poster",
+   "passed": true,
+   "measured": "0.0525 \u00b1 0.0069",
+   "expected": "0.053 \u00b1 0.005"
+  },
+  {
+   "id": "A1.noisy@0.10",
+   "item": "A1",
+   "desc": "Noisy P(|0>) at p=10% within 2 std of poster",
+   "passed": true,
+   "measured": "0.1048 \u00b1 0.0085",
+   "expected": "0.104 \u00b1 0.010"
+  },
+  {
+   "id": "A1.noisy@0.15",
+   "item": "A1",
+   "desc": "Noisy P(|0>) at p=15% within 2 std of poster",
+   "passed": true,
+   "measured": "0.1555 \u00b1 0.0101",
+   "expected": "0.152 \u00b1 0.013"
+  },
+  {
+   "id": "A1.noisy@0.20",
+   "item": "A1",
+   "desc": "Noisy P(|0>) at p=20% within 2 std of poster",
+   "passed": true,
+   "measured": "0.1998 \u00b1 0.0153",
+   "expected": "0.202 \u00b1 0.012"
+  },
+  {
+   "id": "A1.fake@0.05",
+   "item": "A1",
+   "desc": "FakeManilaV2 P(|0>) (run labelled p=5%) within 2 std of poster",
+   "passed": true,
+   "measured": "0.0152 \u00b1 0.0034",
+   "expected": "0.015"
+  },
+  {
+   "id": "A1.fake@0.10",
+   "item": "A1",
+   "desc": "FakeManilaV2 P(|0>) (run labelled p=10%) within 2 std of poster",
+   "passed": true,
+   "measured": "0.0142 \u00b1 0.0031",
+   "expected": "0.015"
+  },
+  {
+   "id": "A1.fake@0.15",
+   "item": "A1",
+   "desc": "FakeManilaV2 P(|0>) (run labelled p=15%) within 2 std of poster",
+   "passed": true,
+   "measured": "0.0144 \u00b1 0.0031",
+   "expected": "0.014"
+  },
+  {
+   "id": "A1.fake@0.20",
+   "item": "A1",
+   "desc": "FakeManilaV2 P(|0>) (run labelled p=20%) within 2 std of poster",
+   "passed": true,
+   "measured": "0.0146 \u00b1 0.0033",
+   "expected": "0.016"
+  },
+  {
+   "id": "A2.opt",
+   "item": "A2",
+   "desc": "COBYLA reaches the ground energy -1",
+   "passed": true,
+   "measured": "-0.999999997",
+   "expected": "-1"
+  },
+  {
+   "id": "A2.exact-parity",
+   "item": "A2",
+   "desc": "Exact P00 = P11 = 0 at the optimum",
+   "passed": true,
+   "measured": "P00=1.54e-10, P11=1.21e-09",
+   "expected": "0, 0"
+  },
+  {
+   "id": "A2.exact-split",
+   "item": "A2",
+   "desc": "Exact (P01, P10) = (0.048, 0.952) reproduced by the script's own COBYLA run",
+   "passed": false,
+   "measured": "P01=0.5000, P10=0.5000",
+   "expected": "P01=0.048, P10=0.952"
+  },
+  {
+   "id": "A2.matched-point",
+   "item": "A2",
+   "desc": "Split-matched point is a ground state with the poster's split",
+   "passed": true,
+   "measured": "E=-1.000000, P01=0.0480, P10=0.9520",
+   "expected": "E=-1, P01=0.048, P10=0.952"
+  },
+  {
+   "id": "A2.noisy@0.05",
+   "item": "A2",
+   "desc": "Noisy (P00,P01,P10,P11) at p=5%, split-matched point, each within 2 std of poster",
+   "passed": true,
+   "measured": "0.055\u00b10.005, 0.055\u00b10.006, 0.832\u00b10.008, 0.057\u00b10.005",
+   "expected": "0.058, 0.053, 0.833, 0.056"
+  },
+  {
+   "id": "A2.noisy@0.10",
+   "item": "A2",
+   "desc": "Noisy (P00,P01,P10,P11) at p=10%, split-matched point, each within 2 std of poster",
+   "passed": true,
+   "measured": "0.096\u00b10.009, 0.058\u00b10.005, 0.748\u00b10.010, 0.098\u00b10.006",
+   "expected": "0.100, 0.056, 0.748, 0.095"
+  },
+  {
+   "id": "A2.noisy@0.15",
+   "item": "A2",
+   "desc": "Noisy (P00,P01,P10,P11) at p=15%, split-matched point, each within 2 std of poster",
+   "passed": true,
+   "measured": "0.132\u00b10.007, 0.065\u00b10.005, 0.668\u00b10.010, 0.135\u00b10.006",
+   "expected": "0.134, 0.064, 0.672, 0.130"
+  },
+  {
+   "id": "A2.noisy@0.20",
+   "item": "A2",
+   "desc": "Noisy (P00,P01,P10,P11) at p=20%, split-matched point, each within 2 std of poster",
+   "passed": true,
+   "measured": "0.162\u00b10.008, 0.077\u00b10.007, 0.597\u00b10.008, 0.164\u00b10.007",
+   "expected": "0.164, 0.079, 0.596, 0.161"
+  },
+  {
+   "id": "A2.native@0.05",
+   "item": "A2",
+   "desc": "At the script's own optimum, p=5%: P00, P11 and P01+P10 within 2 std of poster",
+   "passed": true,
+   "measured": "P00=0.058, P11=0.059, P01+P10=0.883 (P01=0.439, P10=0.443)",
+   "expected": "P00=0.058, P11=0.056, P01+P10=0.886"
+  },
+  {
+   "id": "A2.native@0.10",
+   "item": "A2",
+   "desc": "At the script's own optimum, p=10%: P00, P11 and P01+P10 within 2 std of poster",
+   "passed": true,
+   "measured": "P00=0.098, P11=0.100, P01+P10=0.802 (P01=0.403, P10=0.399)",
+   "expected": "P00=0.100, P11=0.095, P01+P10=0.804"
+  },
+  {
+   "id": "A2.native@0.15",
+   "item": "A2",
+   "desc": "At the script's own optimum, p=15%: P00, P11 and P01+P10 within 2 std of poster",
+   "passed": true,
+   "measured": "P00=0.131, P11=0.133, P01+P10=0.736 (P01=0.369, P10=0.367)",
+   "expected": "P00=0.134, P11=0.130, P01+P10=0.736"
+  },
+  {
+   "id": "A2.native@0.20",
+   "item": "A2",
+   "desc": "At the script's own optimum, p=20%: P00, P11 and P01+P10 within 2 std of poster",
+   "passed": true,
+   "measured": "P00=0.166, P11=0.165, P01+P10=0.669 (P01=0.334, P10=0.335)",
+   "expected": "P00=0.164, P11=0.161, P01+P10=0.675"
+  },
+  {
+   "id": "A2.fake@0.05",
+   "item": "A2",
+   "desc": "FakeSherbrooke (run labelled p=5%), split-matched point, within 2 std of poster range",
+   "passed": true,
+   "measured": "0.005\u00b10.002, 0.050\u00b10.004, 0.934\u00b10.005, 0.011\u00b10.002",
+   "expected": "0.006, 0.047-0.050, 0.934-0.938, 0.009-0.011"
+  },
+  {
+   "id": "A2.fake@0.10",
+   "item": "A2",
+   "desc": "FakeSherbrooke (run labelled p=10%), split-matched point, within 2 std of poster range",
+   "passed": true,
+   "measured": "0.005\u00b10.002, 0.048\u00b10.005, 0.936\u00b10.005, 0.011\u00b10.002",
+   "expected": "0.006, 0.047-0.050, 0.934-0.938, 0.009-0.011"
+  },
+  {
+   "id": "A2.fake@0.15",
+   "item": "A2",
+   "desc": "FakeSherbrooke (run labelled p=15%), split-matched point, within 2 std of poster range",
+   "passed": true,
+   "measured": "0.005\u00b10.001, 0.047\u00b10.004, 0.937\u00b10.005, 0.011\u00b10.002",
+   "expected": "0.006, 0.047-0.050, 0.934-0.938, 0.009-0.011"
+  },
+  {
+   "id": "A2.fake@0.20",
+   "item": "A2",
+   "desc": "FakeSherbrooke (run labelled p=20%), split-matched point, within 2 std of poster range",
+   "passed": true,
+   "measured": "0.006\u00b10.001, 0.048\u00b10.006, 0.935\u00b10.006, 0.011\u00b10.002",
+   "expected": "0.006, 0.047-0.050, 0.934-0.938, 0.009-0.011"
+  },
+  {
+   "id": "B1.H",
+   "item": "B1",
+   "desc": "build_hamiltonian() is +Z (not -Z)",
+   "passed": true,
+   "measured": "['Z'] coeffs [1.0]",
+   "expected": "['Z'] [1.0]"
+  },
+  {
+   "id": "B1.ground",
+   "item": "B1",
+   "desc": "Ground state is |1> with energy -1",
+   "passed": true,
+   "measured": "E0=-1.0, |<1|g>|=1.0",
+   "expected": "E0=-1, |1>"
+  },
+  {
+   "id": "B1.theta",
+   "item": "B1",
+   "desc": "Energy is +1 at theta=0 and -1 at theta=pi (optimum theta=pi)",
+   "passed": true,
+   "measured": "E(0)=1.000000, E(pi)=-1.000000, theta*=3.141616",
+   "expected": "E(0)=+1, E(pi)=-1, theta*=pi"
+  },
+  {
+   "id": "B2.1q-gate",
+   "item": "B2",
+   "desc": "1q gate error = depolarizing(0.01) then thermal relaxation (T1=100us, T2=80us, 50 ns); differs from depolarizing alone",
+   "passed": true,
+   "measured": "|SuperOp - dep\u2218thermal|max=0.0e+00, |SuperOp - dep|max=6.2e-04, noisy gates=['h', 'rx', 'ry', 'sdg']",
+   "expected": "0, >0, ['h','rx','ry','sdg']"
+  },
+  {
+   "id": "B2.1q-applied",
+   "item": "B2",
+   "desc": "The transpiled 1q circuit keeps RX, so the gate noise is applied",
+   "passed": true,
+   "measured": "{'rx': 1, 'measure': 1}",
+   "expected": "{'rx': 1, 'measure': 1}"
+  },
+  {
+   "id": "B2.2q-gate",
+   "item": "B2",
+   "desc": "2q model: ry/rz = depolarizing(0.005)+thermal (50 ns); cx = depolarizing(0.02)+thermal on both qubits (300 ns); differs from depolarizing alone",
+   "passed": true,
+   "measured": "max diff ry/rz=0.0e+00, cx=0.0e+00, cx vs dep-only=7.3e-03; noisy gates=['cx', 'ry', 'rz']",
+   "expected": "0, 0, >0; ['cx','ry','rz']"
+  },
+  {
+   "id": "B2.2q-applied",
+   "item": "B2",
+   "desc": "The transpiled 2q circuit keeps CX and all 4 RY at both points, so gate noise is applied",
+   "passed": true,
+   "measured": "native {'ry': 4, 'rz': 2, 'measure': 2, 'cx': 1}; split-matched {'ry': 4, 'measure': 2, 'rz': 1, 'cx': 1}",
+   "expected": "cx:1, ry:4 each. Of the 4 Rz, transpile drops the 2 just before measurement (diagonal) and any with angle ~0, and their noise is never applied"
+  },
+  {
+   "id": "B2.readout",
+   "item": "B2",
+   "desc": "Readout error is symmetric [[1-p,p],[p,1-p]] on every qubit, both scripts; none at p=0",
+   "passed": true,
+   "measured": "P(1|0)/P(0|1): 0.05:0.05/0.05, 0.10:0.10/0.10, 0.15:0.15/0.15, 0.20:0.20/0.20 (1q; 2q identical)",
+   "expected": "p/p for each p"
+  },
+  {
+   "id": "B2.gate-only-1q",
+   "item": "B2",
+   "desc": "1q, readout_p=0: P(|0>) from gate noise alone (sampled agrees with exact)",
+   "passed": true,
+   "measured": "sampled 0.0057, exact 0.00550",
+   "expected": "a small number; readout adds p(1-2\u03b5)"
+  },
+  {
+   "id": "B2.gate-only-2q",
+   "item": "B2",
+   "desc": "2q, readout_p=0: P00+P11 from gate noise alone (sampled agrees with exact)",
+   "passed": true,
+   "measured": "sampled 0.0262, exact 0.02576",
+   "expected": "a small number; readout dominates"
+  },
+  {
+   "id": "B2.readout-dominates",
+   "item": "B2",
+   "desc": "At every p in 5-20%, readout causes most (>50%) of the wrong-state probability",
+   "passed": true,
+   "measured": "1q: 5%:90.0%, 10%:94.7%, 15%:96.4%, 20%:97.3%; 2q: 5%:77.8%, 10%:86.9%, 15%:90.4%, 20%:92.2%",
+   "expected": ">50%"
+  },
+  {
+   "id": "B3.degenerate",
+   "item": "B3",
+   "desc": "<01|ZZ|01> = <10|ZZ|10> = -1; <00|ZZ|00> = <11|ZZ|11> = +1",
+   "passed": true,
+   "measured": "{'00': 1.0, '01': -1.0, '10': -1.0, '11': 1.0}",
+   "expected": "{'00': 1, '01': -1, '10': -1, '11': 1}"
+  },
+  {
+   "id": "B3.sum@0.20",
+   "item": "B3",
+   "desc": "At p=20%, P01+P10 \u2248 0.675 (vs P10 alone \u2248 0.596), split-matched point",
+   "passed": true,
+   "measured": "P01+P10=0.674, P10=0.597",
+   "expected": "0.675 vs 0.596"
+  },
+  {
+   "id": "B3.split-free",
+   "item": "B3",
+   "desc": "P01+P10 does not depend on how the optimum splits |01>/|10> (native vs split-matched, every p, within 3 SEM)",
+   "passed": true,
+   "measured": "5%: 0.883/0.888, 10%: 0.802/0.806, 15%: 0.736/0.733, 20%: 0.669/0.674",
+   "expected": "equal"
+  },
+  {
+   "id": "B4.signature-FakeManilaV2",
+   "item": "B4",
+   "desc": "build_fake_simulator() (FakeManilaV2) takes no readout rate",
+   "passed": true,
+   "measured": "parameters: []",
+   "expected": "none"
+  },
+  {
+   "id": "B4.same-model-FakeManilaV2",
+   "item": "B4",
+   "desc": "Two builds of the FakeManilaV2 simulator carry the same noise model",
+   "passed": true,
+   "measured": "True",
+   "expected": "True"
+  },
+  {
+   "id": "B4.signature-FakeSherbrooke",
+   "item": "B4",
+   "desc": "build_fake_simulator() (FakeSherbrooke) takes no readout rate",
+   "passed": true,
+   "measured": "parameters: []",
+   "expected": "none"
+  },
+  {
+   "id": "B4.same-model-FakeSherbrooke",
+   "item": "B4",
+   "desc": "Two builds of the FakeSherbrooke simulator carry the same noise model",
+   "passed": true,
+   "measured": "True",
+   "expected": "True"
+  },
+  {
+   "id": "B4.flat-1q",
+   "item": "B4",
+   "desc": "FakeManilaV2 P(|0>) is the same in every p run (within 3 SEM of the pooled mean)",
+   "passed": true,
+   "measured": "0%:0.0156, 5%:0.0152, 10%:0.0142, 15%:0.0144, 20%:0.0146",
+   "expected": "flat"
+  },
+  {
+   "id": "B4.contrast-1q",
+   "item": "B4",
+   "desc": "Sanity contrast: the synthetic noisy P(|0>) does move with p",
+   "passed": true,
+   "measured": "0.006, 0.053, 0.105, 0.155, 0.200",
+   "expected": "rises by ~0.2"
+  },
+  {
+   "id": "B4.flat-2q",
+   "item": "B4",
+   "desc": "FakeSherbrooke bitstring probabilities are the same in every p run",
+   "passed": true,
+   "measured": "00:0.005/0.005/0.005/0.005/0.006; 01:0.049/0.050/0.048/0.047/0.048; 10:0.935/0.934/0.936/0.937/0.935; 11:0.011/0.011/0.011/0.011/0.011",
+   "expected": "flat"
+  },
+  {
+   "id": "B4.layout",
+   "item": "B4",
+   "desc": "transpile picks the same physical qubits every time",
+   "passed": true,
+   "measured": "Manila [(3,)], Sherbrooke [(103, 104)]",
+   "expected": "one layout each"
+  },
+  {
+   "id": "B4.readout\u22481%",
+   "item": "B4",
+   "desc": "Simulated readout error of every qubit used is 'about 1%' (0.5%-1.5%)",
+   "passed": false,
+   "measured": "Manila q3: 1.44%, Sherbrooke q103: 0.88%, Sherbrooke q104: 0.37%",
+   "expected": "0.5%-1.5%"
+  },
+  {
+   "id": "B4.symmetric",
+   "item": "B4",
+   "desc": "AerSimulator.from_backend uses the symmetric average readout_error, not the asymmetric prep0/prep1 values",
+   "passed": true,
+   "measured": "q3: sim 0.0144, props 0.0144, P(0|1) 0.0204, P(1|0) 0.0084; q103: sim 0.0088, props 0.0088, P(0|1) 0.0088, P(1|0) 0.0088; q104: sim 0.0037, props 0.0037, P(0|1) 0.0039, P(1|0) 0.0034",
+   "expected": "sim = props readout_error, symmetric"
+  },
+  {
+   "id": "B5.claimed-1q",
+   "item": "B5",
+   "desc": "Measured <Z> from noisy mean probabilities matches the claimed values within 2 std",
+   "passed": true,
+   "measured": "-0.895\u00b10.014, -0.791\u00b10.019, -0.689\u00b10.023, -0.600\u00b10.025",
+   "expected": "-0.894, -0.792, -0.695, -0.596"
+  },
+  {
+   "id": "B5.scaling-exact-1q",
+   "item": "B5",
+   "desc": "Exact noisy <Z>(p) = (1-2p)^1 x <Z>(p=0)",
+   "passed": true,
+   "measured": "-0.8901, -0.7912, -0.6923, -0.5934",
+   "expected": "-0.8901, -0.7912, -0.6923, -0.5934"
+  },
+  {
+   "id": "B5.scaling-sampled-1q",
+   "item": "B5",
+   "desc": "Sampled <Z>/(1-2p)^1 agrees with the p=0 value within 2.5 SEM at each p",
+   "passed": true,
+   "measured": "-0.994\u00b10.004, -0.988\u00b10.005, -0.984\u00b10.007, -1.001\u00b10.009",
+   "expected": "-0.9890"
+  },
+  {
+   "id": "B5.claimed-2q-matched",
+   "item": "B5",
+   "desc": "Measured <Z\u2297Z> from noisy mean probabilities matches the claimed values within 2 std",
+   "passed": true,
+   "measured": "-0.775\u00b10.014, -0.611\u00b10.018, -0.466\u00b10.020, -0.348\u00b10.021",
+   "expected": "-0.772, -0.609, -0.472, -0.350"
+  },
+  {
+   "id": "B5.scaling-exact-2q-matched",
+   "item": "B5",
+   "desc": "Exact noisy <Z\u2297Z>(p) = (1-2p)^2 x <Z\u2297Z>(p=0)",
+   "passed": true,
+   "measured": "-0.7749, -0.6122, -0.4687, -0.3444",
+   "expected": "-0.7749, -0.6122, -0.4687, -0.3444"
+  },
+  {
+   "id": "B5.scaling-sampled-2q-matched",
+   "item": "B5",
+   "desc": "Sampled <Z\u2297Z>/(1-2p)^2 agrees with the p=0 value within 2.5 SEM at each p",
+   "passed": true,
+   "measured": "-0.957\u00b10.004, -0.955\u00b10.006, -0.952\u00b10.009, -0.966\u00b10.013",
+   "expected": "-0.9566"
+  },
+  {
+   "id": "B5.claimed-2q-native",
+   "item": "B5",
+   "desc": "Measured <Z\u2297Z> from noisy mean probabilities matches the claimed values within 2 std",
+   "passed": true,
+   "measured": "-0.765\u00b10.014, -0.604\u00b10.018, -0.472\u00b10.020, -0.337\u00b10.021",
+   "expected": "-0.772, -0.609, -0.472, -0.350"
+  },
+  {
+   "id": "B5.scaling-exact-2q-native",
+   "item": "B5",
+   "desc": "Exact noisy <Z\u2297Z>(p) = (1-2p)^2 x <Z\u2297Z>(p=0)",
+   "passed": true,
+   "measured": "-0.7683, -0.6070, -0.4648, -0.3415",
+   "expected": "-0.7683, -0.6070, -0.4648, -0.3415"
+  },
+  {
+   "id": "B5.scaling-sampled-2q-native",
+   "item": "B5",
+   "desc": "Sampled <Z\u2297Z>/(1-2p)^2 agrees with the p=0 value within 2.5 SEM at each p",
+   "passed": true,
+   "measured": "-0.945\u00b10.004, -0.944\u00b10.006, -0.963\u00b10.009, -0.937\u00b10.013",
+   "expected": "-0.9485"
+  },
+  {
+   "id": "B5.corrected-1q",
+   "item": "B5",
+   "desc": "Corrected <Z> \u2248 -0.99 (exact value rounds to -0.99; each sampled value within 2 SEM of [-0.995, -0.985])",
+   "passed": true,
+   "measured": "exact -0.9890; sampled -0.994, -0.988, -0.984, -1.001",
+   "expected": "-0.99"
+  },
+  {
+   "id": "B5.corrected-2q-matched",
+   "item": "B5",
+   "desc": "Corrected <Z\u2297Z> in -0.95 to -0.97 at the matched point (exact value inside; each sampled value within 2 SEM of the range)",
+   "passed": true,
+   "measured": "exact -0.9566; sampled -0.957, -0.955, -0.952, -0.966",
+   "expected": "-0.97 to -0.95"
+  },
+  {
+   "id": "B5.corrected-2q-native",
+   "item": "B5",
+   "desc": "Corrected <Z\u2297Z> in -0.95 to -0.97 at the native point (exact value inside; each sampled value within 2 SEM of the range)",
+   "passed": false,
+   "measured": "exact -0.9485; sampled -0.945, -0.944, -0.963, -0.937",
+   "expected": "-0.97 to -0.95"
+  },
+  {
+   "id": "B6.eps-decomp",
+   "item": "B6",
+   "desc": "\u03b5 from Aer density matrix equals the quantum_info value of dep\u2218thermal",
+   "passed": true,
+   "measured": "Aer 0.005497; dep only 0.005000, thermal only 0.000500, combined 0.005497",
+   "expected": "equal"
+  },
+  {
+   "id": "B6.formula",
+   "item": "B6",
+   "desc": "P(read 0) = p + (1-2p)\u03b5: exact model to 1e-12, sampled within 2.5 SEM at each p",
+   "passed": true,
+   "measured": "0%: 0.0057 vs 0.0055, 5%: 0.0525 vs 0.0549, 10%: 0.1048 vs 0.1044, 15%: 0.1555 vs 0.1538, 20%: 0.1998 vs 0.2033",
+   "expected": "measured \u2248 predicted"
+  },
+  {
+   "id": "B6.eps-range",
+   "item": "B6",
+   "desc": "\u03b5 lies between 0.3% and 0.5% (exact model value)",
+   "passed": false,
+   "measured": "\u03b5 = 0.5497%",
+   "expected": "0.30%-0.50%"
+  },
+  {
+   "id": "B6.eps-range-sampled",
+   "item": "B6",
+   "desc": "Pooled sampled \u03b5 is compatible with 0.3%-0.5% (within 2 SEM)",
+   "passed": true,
+   "measured": "\u03b5\u0302 = 0.5423% \u00b1 0.0486%",
+   "expected": "0.30%-0.50%"
+  },
+  {
+   "id": "B7.init",
+   "item": "B7",
+   "desc": "The code starts COBYLA at theta = 1.0 and ends at theta = pi",
+   "passed": true,
+   "measured": "main(): theta_init=1.0; run_vqe default 1.0; theta*=3.1416",
+   "expected": "1.0 -> pi"
+  },
+  {
+   "id": "B7.1.7",
+   "item": "B7",
+   "desc": "1.7 is the fixed 'single angle check' in main(), not the start or the optimum",
+   "passed": true,
+   "measured": "main(): angle = 1.7; E(1.7) = cos(1.7) = -0.1288; nearest COBYLA iterate is 0.200 away",
+   "expected": "sanity-check angle only"
+  },
+  {
+   "id": "DOC.readout",
+   "item": "DOC",
+   "desc": "Docstring describes the readout error the function actually applies",
+   "passed": true,
+   "measured": "default readout_p=0.2; applied rates [0.05, 0.1, 0.15, 0.2]; docstring says fixed 2%: False",
+   "expected": "docstring matches readout_p"
+  }
+ ],
+ "one_qubit": {
+  "theta": 3.141616116523517,
+  "energy": -0.9999999997247454,
+  "data": {
+   "0.0": {
+    "p0_exact": 1.3762724293542306e-10,
+    "p1_exact": 0.9999999998623728,
+    "p0_ideal_mean": 0.0,
+    "p0_ideal_std": 0.0,
+    "p1_ideal_mean": 1.0,
+    "p1_ideal_std": 0.0,
+    "p0_noisy_mean": 0.0056500000000000005,
+    "p0_noisy_std": 0.0022643983748448504,
+    "p1_noisy_mean": 0.9943500000000001,
+    "p1_noisy_std": 0.0022643983748448526,
+    "p0_fake_mean": 0.015600000000000003,
+    "p0_fake_std": 0.004270831300812524,
+    "p1_fake_mean": 0.9843999999999997,
+    "p1_fake_std": 0.004270831300812528,
+    "n_shots": 1000,
+    "n_repetitions": 20
+   },
+   "0.05": {
+    "p0_exact": 1.3762724293542306e-10,
+    "p1_exact": 0.9999999998623728,
+    "p0_ideal_mean": 0.0,
+    "p0_ideal_std": 0.0,
+    "p1_ideal_mean": 1.0,
+    "p1_ideal_std": 0.0,
+    "p0_noisy_mean": 0.05250000000000001,
+    "p0_noisy_std": 0.006881133627535511,
+    "p1_noisy_mean": 0.9475000000000001,
+    "p1_noisy_std": 0.006881133627535504,
+    "p0_fake_mean": 0.015150000000000002,
+    "p0_fake_std": 0.0033952172242729915,
+    "p1_fake_mean": 0.98485,
+    "p1_fake_std": 0.0033952172242729946,
+    "n_shots": 1000,
+    "n_repetitions": 20
+   },
+   "0.1": {
+    "p0_exact": 1.3762724293542306e-10,
+    "p1_exact": 0.9999999998623728,
+    "p0_ideal_mean": 0.0,
+    "p0_ideal_std": 0.0,
+    "p1_ideal_mean": 1.0,
+    "p1_ideal_std": 0.0,
+    "p0_noisy_mean": 0.10475000000000001,
+    "p0_noisy_std": 0.008460939664127148,
+    "p1_noisy_mean": 0.8952500000000001,
+    "p1_noisy_std": 0.008460939664127155,
+    "p0_fake_mean": 0.0142,
+    "p0_fake_std": 0.0030594117081556714,
+    "p1_fake_mean": 0.9858,
+    "p1_fake_std": 0.0030594117081556736,
+    "n_shots": 1000,
+    "n_repetitions": 20
+   },
+   "0.15": {
+    "p0_exact": 1.3762724293542306e-10,
+    "p1_exact": 0.9999999998623728,
+    "p0_ideal_mean": 0.0,
+    "p0_ideal_std": 0.0,
+    "p1_ideal_mean": 1.0,
+    "p1_ideal_std": 0.0,
+    "p0_noisy_mean": 0.15549999999999997,
+    "p0_noisy_std": 0.0100821624664553,
+    "p1_noisy_mean": 0.8444999999999998,
+    "p1_noisy_std": 0.010082162466455309,
+    "p0_fake_mean": 0.01445,
+    "p0_fake_std": 0.00305736814924209,
+    "p1_fake_mean": 0.9855500000000001,
+    "p1_fake_std": 0.003057368149242092,
+    "n_shots": 1000,
+    "n_repetitions": 20
+   },
+   "0.2": {
+    "p0_exact": 1.3762724293542306e-10,
+    "p1_exact": 0.9999999998623728,
+    "p0_ideal_mean": 0.0,
+    "p0_ideal_std": 0.0,
+    "p1_ideal_mean": 1.0,
+    "p1_ideal_std": 0.0,
+    "p0_noisy_mean": 0.19975,
+    "p0_noisy_std": 0.015319513699853531,
+    "p1_noisy_mean": 0.8002499999999999,
+    "p1_noisy_std": 0.015319513699853507,
+    "p0_fake_mean": 0.014600000000000002,
+    "p0_fake_std": 0.003337663853655727,
+    "p1_fake_mean": 0.9853999999999999,
+    "p1_fake_std": 0.0033376638536557306,
+    "n_shots": 1000,
+    "n_repetitions": 20
+   }
+  },
+  "exact": {
+   "0.0": {
+    "0": 0.005497375781909489,
+    "1": 0.9945026242180904
+   },
+   "0.05": {
+    "0": 0.054947638203718535,
+    "1": 0.9450523617962813
+   },
+   "0.1": {
+    "0": 0.10439790062552759,
+    "1": 0.8956020993744724
+   },
+   "0.15": {
+    "0": 0.15384816304733664,
+    "1": 0.8461518369526633
+   },
+   "0.2": {
+    "0": 0.20329842546914567,
+    "1": 0.7967015745308542
+   }
+  }
+ },
+ "two_qubit": {
+  "x_native": [
+   -1.5707644882865937,
+   1.770285407091948,
+   1.6766517423127327,
+   2.1328761777953043,
+   0.5530945407822839,
+   -1.5707127665371052,
+   -0.3282263484961436,
+   0.4504813081554197
+  ],
+  "x_matched": [
+   -1.5707967978066095,
+   1.757311201968671,
+   1.5707967986592104,
+   1.570796460028152,
+   4.0591271234259e-08,
+   -0.40282997500011447,
+   -0.22210771566136311,
+   0.45397142768826804
+  ],
+  "exact_native": {
+   "00": 1.54123565992172e-10,
+   "01": 0.4999670300455544,
+   "10": 0.5000329685939414,
+   "11": 1.2063808316404037e-09
+  },
+  "exact_matched": {
+   "00": 8.568173496331818e-15,
+   "01": 0.048000005784867746,
+   "10": 0.9519999942151244,
+   "11": 7.922756086270174e-17
+  },
+  "points": {
+   "native": {
+    "data": {
+     "0.0": {
+      "p_exact": {
+       "00": 1.54123565992172e-10,
+       "01": 0.4999670300455544,
+       "10": 0.5000329685939414,
+       "11": 1.2063808316404037e-09
+      },
+      "p_ideal_mean": {
+       "00": 0.0,
+       "01": 0.4988,
+       "10": 0.5012,
+       "11": 0.0
+      },
+      "p_ideal_std": {
+       "00": 0.0,
+       "01": 0.011285388783732706,
+       "10": 0.011285388783732699,
+       "11": 0.0
+      },
+      "p_noisy_mean": {
+       "00": 0.013375000000000003,
+       "01": 0.487,
+       "10": 0.48685,
+       "11": 0.012775000000000003
+      },
+      "p_noisy_std": {
+       "00": 0.0020302401335802623,
+       "01": 0.010431922162286288,
+       "10": 0.010289679295293898,
+       "11": 0.0028349382709328963
+      },
+      "p_fake_mean": {
+       "00": 0.008525000000000001,
+       "01": 0.4936749999999999,
+       "10": 0.4887999999999999,
+       "11": 0.009000000000000003
+      },
+      "p_fake_std": {
+       "00": 0.0015449514555480376,
+       "01": 0.010648092552189804,
+       "10": 0.010426408777714398,
+       "11": 0.0020432816741702553
+      },
+      "n_shots": 2000,
+      "n_reps": 20
+     },
+     "0.05": {
+      "p_exact": {
+       "00": 1.54123565992172e-10,
+       "01": 0.4999670300455544,
+       "10": 0.5000329685939414,
+       "11": 1.2063808316404037e-09
+      },
+      "p_ideal_mean": {
+       "00": 0.0,
+       "01": 0.501225,
+       "10": 0.498775,
+       "11": 0.0
+      },
+      "p_ideal_std": {
+       "00": 0.0,
+       "01": 0.009547872799739218,
+       "10": 0.009547872799739222,
+       "11": 0.0
+      },
+      "p_noisy_mean": {
+       "00": 0.058225000000000006,
+       "01": 0.43920000000000003,
+       "10": 0.4434750000000001,
+       "11": 0.0591
+      },
+      "p_noisy_std": {
+       "00": 0.00625594717049305,
+       "01": 0.014116833922661281,
+       "10": 0.011180870941031392,
+       "11": 0.0049183330509431755
+      },
+      "p_fake_mean": {
+       "00": 0.0079,
+       "01": 0.49165000000000003,
+       "10": 0.491475,
+       "11": 0.008975000000000002
+      },
+      "p_fake_std": {
+       "00": 0.0016401219466856726,
+       "01": 0.011336996956866494,
+       "10": 0.010906964518141608,
+       "11": 0.001691707717071717
+      },
+      "n_shots": 2000,
+      "n_reps": 20
+     },
+     "0.1": {
+      "p_exact": {
+       "00": 1.54123565992172e-10,
+       "01": 0.4999670300455544,
+       "10": 0.5000329685939414,
+       "11": 1.2063808316404037e-09
+      },
+      "p_ideal_mean": {
+       "00": 0.0,
+       "01": 0.5004500000000001,
+       "10": 0.49955000000000005,
+       "11": 0.0
+      },
+      "p_ideal_std": {
+       "00": 0.0,
+       "01": 0.012489895916299705,
+       "10": 0.01248989591629971,
+       "11": 0.0
+      },
+      "p_noisy_mean": {
+       "00": 0.09805,
+       "01": 0.40322500000000006,
+       "10": 0.39887500000000004,
+       "11": 0.09985000000000001
+      },
+      "p_noisy_std": {
+       "00": 0.007319323739253512,
+       "01": 0.012931043074709776,
+       "10": 0.0086903322721286,
+       "11": 0.00585896748582888
+      },
+      "p_fake_mean": {
+       "00": 0.008525000000000001,
+       "01": 0.49385,
+       "10": 0.4892249999999999,
+       "11": 0.008400000000000001
+      },
+      "p_fake_std": {
+       "00": 0.0016543503256565705,
+       "01": 0.011193859924083376,
+       "10": 0.01116072914284725,
+       "11": 0.0014195069566578392
+      },
+      "n_shots": 2000,
+      "n_reps": 20
+     },
+     "0.15": {
+      "p_exact": {
+       "00": 1.54123565992172e-10,
+       "01": 0.4999670300455544,
+       "10": 0.5000329685939414,
+       "11": 1.2063808316404037e-09
+      },
+      "p_ideal_mean": {
+       "00": 0.0,
+       "01": 0.49799999999999994,
+       "10": 0.502,
+       "11": 0.0
+      },
+      "p_ideal_std": {
+       "00": 0.0,
+       "01": 0.007941977083824905,
+       "10": 0.00794197708382491,
+       "11": 0.0
+      },
+      "p_noisy_mean": {
+       "00": 0.131425,
+       "01": 0.36895,
+       "10": 0.36692499999999995,
+       "11": 0.13270000000000004
+      },
+      "p_noisy_std": {
+       "00": 0.006023443782422149,
+       "01": 0.007900791099630473,
+       "10": 0.009187321426836014,
+       "11": 0.008205790638323648
+      },
+      "p_fake_mean": {
+       "00": 0.0075000000000000015,
+       "01": 0.4931,
+       "10": 0.48975,
+       "11": 0.00965
+      },
+      "p_fake_std": {
+       "00": 0.002006240264773888,
+       "01": 0.009555888237102815,
+       "10": 0.010304731922762477,
+       "11": 0.00274362898366379
+      },
+      "n_shots": 2000,
+      "n_reps": 20
+     },
+     "0.2": {
+      "p_exact": {
+       "00": 1.54123565992172e-10,
+       "01": 0.4999670300455544,
+       "10": 0.5000329685939414,
+       "11": 1.2063808316404037e-09
+      },
+      "p_ideal_mean": {
+       "00": 0.0,
+       "01": 0.50245,
+       "10": 0.49755000000000005,
+       "11": 0.0
+      },
+      "p_ideal_std": {
+       "00": 0.0,
+       "01": 0.013641755752101706,
+       "10": 0.013641755752101716,
+       "11": 0.0
+      },
+      "p_noisy_mean": {
+       "00": 0.16609999999999997,
+       "01": 0.333875,
+       "10": 0.334775,
+       "11": 0.16524999999999998
+      },
+      "p_noisy_std": {
+       "00": 0.008087954005803942,
+       "01": 0.008992879127398521,
+       "10": 0.008290770470830794,
+       "11": 0.00898123042795362
+      },
+      "p_fake_mean": {
+       "00": 0.008225000000000001,
+       "01": 0.4899,
+       "10": 0.4931,
+       "11": 0.008775000000000002
+      },
+      "p_fake_std": {
+       "00": 0.0020944868106531488,
+       "01": 0.009490258162979548,
+       "10": 0.009118113840043891,
+       "11": 0.0020644309143199734
+      },
+      "n_shots": 2000,
+      "n_reps": 20
+     }
+    },
+    "exact": {
+     "0.0": {
+      "00": 0.012655298763039157,
+      "01": 0.48681946593450387,
+      "10": 0.4874173578246803,
+      "11": 0.013107877477776508
+     },
+     "0.05": {
+      "00": 0.05773042595589853,
+      "01": 0.4417968622718902,
+      "10": 0.44233496497304897,
+      "11": 0.05813774679916215
+     },
+     "0.1": {
+      "00": 0.09806318491116607,
+      "01": 0.40151662684686834,
+      "10": 0.40199494035900957,
+      "11": 0.09842524788295595
+     },
+     "0.15": {
+      "00": 0.13365357562884175,
+      "01": 0.3659787596594383,
+      "10": 0.3663972839825619,
+      "11": 0.1339703807291579
+     },
+     "0.2": {
+      "00": 0.16450159810892562,
+      "01": 0.33518326070960025,
+      "10": 0.33554199584370614,
+      "11": 0.16477314533776805
+     }
+    }
+   },
+   "matched": {
+    "data": {
+     "0.0": {
+      "p_exact": {
+       "00": 8.568173496331818e-15,
+       "01": 0.048000005784867746,
+       "10": 0.9519999942151244,
+       "11": 7.922756086270174e-17
+      },
+      "p_ideal_mean": {
+       "00": 0.0,
+       "01": 0.045575,
+       "10": 0.9544249999999999,
+       "11": 0.0
+      },
+      "p_ideal_std": {
+       "00": 0.0,
+       "01": 0.0036615399765672373,
+       "10": 0.00366153997656723,
+       "11": 0.0
+      },
+      "p_noisy_mean": {
+       "00": 0.009850000000000001,
+       "01": 0.05445,
+       "10": 0.92325,
+       "11": 0.012450000000000003
+      },
+      "p_noisy_std": {
+       "00": 0.0024088378940891808,
+       "01": 0.003781203512110925,
+       "10": 0.005161152971962774,
+       "11": 0.0024181604578687494
+      },
+      "p_fake_mean": {
+       "00": 0.005175000000000001,
+       "01": 0.04925000000000001,
+       "10": 0.9347,
+       "11": 0.010875000000000001
+      },
+      "p_fake_std": {
+       "00": 0.0014077908225301086,
+       "01": 0.004351723796382303,
+       "10": 0.003998124560340755,
+       "11": 0.0017597940220378065
+      },
+      "n_shots": 2000,
+      "n_reps": 20
+     },
+     "0.05": {
+      "p_exact": {
+       "00": 8.568173496331818e-15,
+       "01": 0.048000005784867746,
+       "10": 0.9519999942151244,
+       "11": 7.922756086270174e-17
+      },
+      "p_ideal_mean": {
+       "00": 0.0,
+       "01": 0.04870000000000001,
+       "10": 0.9513,
+       "11": 0.0
+      },
+      "p_ideal_std": {
+       "00": 0.0,
+       "01": 0.004414181690868648,
+       "10": 0.004414181690868662,
+       "11": 0.0
+      },
+      "p_noisy_mean": {
+       "00": 0.055225,
+       "01": 0.055425000000000016,
+       "10": 0.8322749999999999,
+       "11": 0.057075
+      },
+      "p_noisy_std": {
+       "00": 0.0049534710052648945,
+       "01": 0.005697093557244782,
+       "10": 0.007977272403522417,
+       "11": 0.004522927702274271
+      },
+      "p_fake_mean": {
+       "00": 0.00495,
+       "01": 0.04995000000000001,
+       "10": 0.9342249999999999,
+       "11": 0.010875000000000001
+      },
+      "p_fake_std": {
+       "00": 0.001627114009527298,
+       "01": 0.004315379473464645,
+       "10": 0.004702326551825159,
+       "11": 0.0016946607330082324
+      },
+      "n_shots": 2000,
+      "n_reps": 20
+     },
+     "0.1": {
+      "p_exact": {
+       "00": 8.568173496331818e-15,
+       "01": 0.048000005784867746,
+       "10": 0.9519999942151244,
+       "11": 7.922756086270174e-17
+      },
+      "p_ideal_mean": {
+       "00": 0.0,
+       "01": 0.04917500000000001,
+       "10": 0.950825,
+       "11": 0.0
+      },
+      "p_ideal_std": {
+       "00": 0.0,
+       "01": 0.0034578714551006663,
+       "10": 0.0034578714551006594,
+       "11": 0.0
+      },
+      "p_noisy_mean": {
+       "00": 0.09630000000000001,
+       "01": 0.057800000000000004,
+       "10": 0.74775,
+       "11": 0.09815
+      },
+      "p_noisy_std": {
+       "00": 0.0085255498356411,
+       "01": 0.005285357130790691,
+       "10": 0.01003307031770433,
+       "11": 0.006393551438754521
+      },
+      "p_fake_mean": {
+       "00": 0.00485,
+       "01": 0.047775000000000005,
+       "10": 0.9363250000000001,
+       "11": 0.01105
+      },
+      "p_fake_std": {
+       "00": 0.0015898113095584646,
+       "01": 0.004531762902006237,
+       "10": 0.00500818080743895,
+       "11": 0.002252221125911042
+      },
+      "n_shots": 2000,
+      "n_reps": 20
+     },
+     "0.15": {
+      "p_exact": {
+       "00": 8.568173496331818e-15,
+       "01": 0.048000005784867746,
+       "10": 0.9519999942151244,
+       "11": 7.922756086270174e-17
+      },
+      "p_ideal_mean": {
+       "00": 0.0,
+       "01": 0.0475,
+       "10": 0.9525,
+       "11": 0.0
+      },
+      "p_ideal_std": {
+       "00": 0.0,
+       "01": 0.004740780526453423,
+       "10": 0.004740780526453426,
+       "11": 0.0
+      },
+      "p_noisy_mean": {
+       "00": 0.13194999999999998,
+       "01": 0.06502499999999999,
+       "10": 0.668175,
+       "11": 0.13485
+      },
+      "p_noisy_std": {
+       "00": 0.0074914951778667,
+       "01": 0.005400173608320385,
+       "10": 0.009575065273928948,
+       "11": 0.0060582588257683395
+      },
+      "p_fake_mean": {
+       "00": 0.004625000000000001,
+       "01": 0.047150000000000004,
+       "10": 0.937125,
+       "11": 0.011100000000000002
+      },
+      "p_fake_std": {
+       "00": 0.0012833062767710597,
+       "01": 0.004364916952245484,
+       "10": 0.004964561914207516,
+       "11": 0.0015540270267920054
+      },
+      "n_shots": 2000,
+      "n_reps": 20
+     },
+     "0.2": {
+      "p_exact": {
+       "00": 8.568173496331818e-15,
+       "01": 0.048000005784867746,
+       "10": 0.9519999942151244,
+       "11": 7.922756086270174e-17
+      },
+      "p_ideal_mean": {
+       "00": 0.0,
+       "01": 0.047825,
+       "10": 0.9521749999999999,
+       "11": 0.0
+      },
+      "p_ideal_std": {
+       "00": 0.0,
+       "01": 0.0041871081906251235,
+       "10": 0.004187108190625136,
+       "11": 0.0
+      },
+      "p_noisy_mean": {
+       "00": 0.1619,
+       "01": 0.07715000000000002,
+       "10": 0.5968000000000001,
+       "11": 0.16415
+      },
+      "p_noisy_std": {
+       "00": 0.008383913167489272,
+       "01": 0.006527059062089142,
+       "10": 0.0075504966724050885,
+       "11": 0.007254481373606247
+      },
+      "p_fake_mean": {
+       "00": 0.005750000000000001,
+       "01": 0.047700000000000006,
+       "10": 0.9354250000000002,
+       "11": 0.011125000000000001
+      },
+      "p_fake_std": {
+       "00": 0.0012196310917650468,
+       "01": 0.005600000000000001,
+       "10": 0.005927214775929742,
+       "11": 0.002360481942316018
+      },
+      "n_shots": 2000,
+      "n_reps": 20
+     }
+    },
+    "exact": {
+     "0.0": {
+      "00": 0.009878506904184304,
+      "01": 0.05641599986195319,
+      "10": 0.9218873014699543,
+      "11": 0.01181819176390805
+     },
+     "0.05": {
+      "00": 0.05541430477370171,
+      "01": 0.054250751315822035,
+      "10": 0.833174922763023,
+      "11": 0.05716002114745308
+     },
+     "0.1": {
+      "00": 0.09616706962990006,
+      "01": 0.056868535783009946,
+      "10": 0.749245577069411,
+      "11": 0.09771881751767905
+     },
+     "0.15": {
+      "00": 0.1321368014727793,
+      "01": 0.06426935326351692,
+      "10": 0.6700992643891177,
+      "11": 0.13349458087458593
+     },
+     "0.2": {
+      "00": 0.16332350030233952,
+      "01": 0.07645320375734302,
+      "10": 0.595735984722144,
+      "11": 0.16448731121817378
+     }
+    }
+   }
+  }
+ },
+ "B2": {
+  "rows1": [
+   [
+    0.05,
+    0.054947638203718535,
+    0.005497375781909489,
+    0.04945026242180905,
+    0.8999524645349096
+   ],
+   [
+    0.1,
+    0.10439790062552759,
+    0.005497375781909489,
+    0.0989005248436181,
+    0.9473420849560142
+   ],
+   [
+    0.15,
+    0.15384816304733664,
+    0.005497375781909489,
+    0.14835078726542716,
+    0.9642675240768521
+   ],
+   [
+    0.2,
+    0.20329842546914567,
+    0.005497375781909489,
+    0.1978010496872362,
+    0.9729590833316916
+   ]
+  ],
+  "rows2": [
+   [
+    0.05,
+    0.11586817275506067,
+    0.025763176240815665,
+    0.090104996514245,
+    0.7776509663678075
+   ],
+   [
+    0.1,
+    0.19648843279412204,
+    0.025763176240815665,
+    0.17072525655330636,
+    0.868881969923339
+   ],
+   [
+    0.15,
+    0.2676239563579996,
+    0.025763176240815665,
+    0.24186078011718395,
+    0.9037336694688409
+   ],
+   [
+    0.2,
+    0.32927474344669366,
+    0.025763176240815665,
+    0.303511567205878,
+    0.9217578124239387
+   ]
+  ],
+  "g1": [
+   0.0056500000000000005,
+   0.005497375781909489
+  ],
+  "g2": [
+   0.026150000000000007,
+   0.025763176240815665
+  ]
+ },
+ "B3": [
+  {
+   "p": 0.05,
+   "poster_p10": 0.833,
+   "poster_sum": 0.886,
+   "matched_p10": 0.8322749999999999,
+   "matched_sum": 0.8876999999999999,
+   "native_p10": 0.4434750000000001,
+   "native_sum": 0.8826750000000001,
+   "exact_sum": 0.887425674078845
+  },
+  {
+   "p": 0.1,
+   "poster_p10": 0.748,
+   "poster_sum": 0.804,
+   "matched_p10": 0.74775,
+   "matched_sum": 0.80555,
+   "native_p10": 0.39887500000000004,
+   "native_sum": 0.8021,
+   "exact_sum": 0.806114112852421
+  },
+  {
+   "p": 0.15,
+   "poster_p10": 0.672,
+   "poster_sum": 0.736,
+   "matched_p10": 0.668175,
+   "matched_sum": 0.7332,
+   "native_p10": 0.36692499999999995,
+   "native_sum": 0.735875,
+   "exact_sum": 0.7343686176526346
+  },
+  {
+   "p": 0.2,
+   "poster_p10": 0.596,
+   "poster_sum": 0.6749999999999999,
+   "matched_p10": 0.5968000000000001,
+   "matched_sum": 0.6739500000000002,
+   "native_p10": 0.334775,
+   "native_sum": 0.66865,
+   "exact_sum": 0.6721891884794869
+  }
+ ],
+ "B4": {
+  "info1": [
+   {
+    "qubit": 3,
+    "target_measure_error": 0.014399999999999968,
+    "props_readout_error": 0.014399999999999968,
+    "prob_meas0_prep1": 0.0204,
+    "prob_meas1_prep0": 0.008399999999999963,
+    "aer_readout_matrix": [
+     [
+      0.9856,
+      0.014399999999999968
+     ],
+     [
+      0.014399999999999968,
+      0.9856
+     ]
+    ]
+   }
+  ],
+  "info2": [
+   {
+    "qubit": 103,
+    "target_measure_error": 0.0087890625,
+    "props_readout_error": 0.0087890625,
+    "prob_meas0_prep1": 0.0087890625,
+    "prob_meas1_prep0": 0.0087890625,
+    "aer_readout_matrix": [
+     [
+      0.9912109375,
+      0.0087890625
+     ],
+     [
+      0.0087890625,
+      0.9912109375
+     ]
+    ]
+   },
+   {
+    "qubit": 104,
+    "target_measure_error": 0.003662109375,
+    "props_readout_error": 0.003662109375,
+    "prob_meas0_prep1": 0.00390625,
+    "prob_meas1_prep0": 0.00341796875,
+    "aer_readout_matrix": [
+     [
+      0.996337890625,
+      0.003662109375
+     ],
+     [
+      0.003662109375,
+      0.996337890625
+     ]
+    ]
+   }
+  ],
+  "layout1": [
+   3
+  ],
+  "layout2": [
+   103,
+   104
+  ]
+ },
+ "B5": {
+  "rows": {
+   "1q": [
+    {
+     "p": 0.05,
+     "z": -0.8950000000000001,
+     "std": 0.014105849850328056,
+     "zc": -0.9944444444444446,
+     "semc": 0.0035046265717487515,
+     "zex": -0.8901047235925628,
+     "zcex": -0.9890052484361809,
+     "claim": -0.894
+    },
+    {
+     "p": 0.1,
+     "z": -0.7905000000000001,
+     "std": 0.01936775025654761,
+     "zc": -0.988125,
+     "semc": 0.00541345076810993,
+     "zex": -0.7912041987489449,
+     "zcex": -0.9890052484361811,
+     "claim": -0.792
+    },
+    {
+     "p": 0.15,
+     "z": -0.6889999999999998,
+     "std": 0.02291896594526027,
+     "zc": -0.9842857142857141,
+     "semc": 0.007321195118229241,
+     "zex": -0.6923036739053267,
+     "zcex": -0.989005248436181,
+     "claim": -0.695
+    },
+    {
+     "p": 0.2,
+     "z": -0.6004999999999999,
+     "std": 0.025286355016095143,
+     "zc": -1.0008333333333332,
+     "semc": 0.009423668119863587,
+     "zex": -0.5934031490617085,
+     "zcex": -0.989005248436181,
+     "claim": -0.596
+    }
+   ],
+   "2q": [],
+   "2q-matched": [
+    {
+     "p": 0.05,
+     "z": -0.7753999999999999,
+     "std": 0.014120106940104956,
+     "zc": -0.9572839506172838,
+     "semc": 0.003897965304647065,
+     "zex": -0.7748513481576902,
+     "zcex": -0.956606602663815,
+     "claim": -0.772
+    },
+    {
+     "p": 0.1,
+     "z": -0.6111,
+     "std": 0.017699672172105337,
+     "zc": -0.9548437499999998,
+     "semc": 0.0061840109619201375,
+     "zex": -0.6122282257048418,
+     "zcex": -0.9566066026638151,
+     "claim": -0.609
+    },
+    {
+     "p": 0.15,
+     "z": -0.4664,
+     "std": 0.019779674415925052,
+     "zc": -0.9518367346938776,
+     "semc": 0.00902626460547385,
+     "zex": -0.46873723530526934,
+     "zcex": -0.9566066026638151,
+     "claim": -0.472
+    },
+    {
+     "p": 0.2,
+     "z": -0.3479000000000002,
+     "std": 0.02096384494790972,
+     "zc": -0.9663888888888895,
+     "semc": 0.013021272881469908,
+     "zex": -0.34437837695897366,
+     "zcex": -0.9566066026638158,
+     "claim": -0.35
+    }
+   ],
+   "2q-native": [
+    {
+     "p": 0.05,
+     "z": -0.7653500000000001,
+     "std": 0.014391653440449428,
+     "zc": -0.9448765432098766,
+     "semc": 0.00397292782734119,
+     "zex": -0.7682636544898784,
+     "zcex": -0.9484736475183684,
+     "claim": -0.772
+    },
+    {
+     "p": 0.1,
+     "z": -0.6042000000000001,
+     "std": 0.017817720954151236,
+     "zc": -0.9440624999999999,
+     "semc": 0.006225255509000714,
+     "zex": -0.6070231344117558,
+     "zcex": -0.9484736475183683,
+     "claim": -0.609
+    },
+    {
+     "p": 0.15,
+     "z": -0.4717499999999999,
+     "std": 0.01971613473148325,
+     "zc": -0.9627551020408163,
+     "semc": 0.008997268880232879,
+     "zex": -0.4647520872840006,
+     "zcex": -0.9484736475183687,
+     "claim": -0.472
+    },
+    {
+     "p": 0.2,
+     "z": -0.33730000000000004,
+     "std": 0.021050281589565494,
+     "zc": -0.9369444444444446,
+     "semc": 0.013074961272161326,
+     "zex": -0.34145051310661273,
+     "zcex": -0.9484736475183687,
+     "claim": -0.35
+    }
+   ]
+  },
+  "z0_1": -0.989005248436181,
+  "z0_2": {
+   "matched": -0.9566066026638151,
+   "native": -0.9484736475183686
+  }
+ },
+ "B6": {
+  "eps": 0.005497375781909489,
+  "parts": {
+   "depolarizing": 0.005000000136251042,
+   "thermal": 0.0004998751583892273,
+   "combined": 0.005497375781909489
+  },
+  "rows": [
+   {
+    "p": 0.0,
+    "measured": 0.0056500000000000005,
+    "predicted": 0.005497375781909489,
+    "sem": 0.0005228362382917793,
+    "exact": 0.005497375781909489,
+    "eps_hat": 0.0056500000000000005,
+    "eps_sem": 0.0005228362382917793
+   },
+   {
+    "p": 0.05,
+    "measured": 0.05250000000000001,
+    "predicted": 0.05494763820371854,
+    "sem": 0.0016113409828393212,
+    "exact": 0.054947638203718535,
+    "eps_hat": 0.002777777777777788,
+    "eps_sem": 0.001790378869821468
+   },
+   {
+    "p": 0.1,
+    "measured": 0.10475000000000001,
+    "predicted": 0.10439790062552759,
+    "sem": 0.0021621630254274314,
+    "exact": 0.10439790062552759,
+    "eps_hat": 0.005937500000000005,
+    "eps_sem": 0.002702703781784289
+   },
+   {
+    "p": 0.15,
+    "measured": 0.15549999999999997,
+    "predicted": 0.15384816304733664,
+    "sem": 0.0025512634690903328,
+    "exact": 0.15384816304733664,
+    "eps_hat": 0.007857142857142825,
+    "eps_sem": 0.0036446620987004756
+   },
+   {
+    "p": 0.2,
+    "measured": 0.19975,
+    "predicted": 0.2032984254691457,
+    "sem": 0.0028457703321852234,
+    "exact": 0.20329842546914567,
+    "eps_hat": -0.00041666666666666707,
+    "eps_sem": 0.0047429505536420394
+   }
+  ],
+  "eps_pool": 0.005422828918436736,
+  "eps_pool_sem": 0.0004863999543726756,
+  "poster_eps": {
+   "0.05": 0.0033333333333333283,
+   "0.1": 0.004999999999999987,
+   "0.15": 0.0028571428571428597,
+   "0.2": 0.0033333333333333366
+  }
+ }
+}
