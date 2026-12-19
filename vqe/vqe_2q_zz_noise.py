@@ -99,7 +99,8 @@ def build_noisy_simulator(readout_p=0.20):
     AerSimulator with a manually constructed noise model.
     Single-qubit gates: depolarizing (p=0.005) + thermal relaxation.
     Two-qubit gate (cx): depolarizing (p=0.02) + thermal relaxation.
-    Readout: 2% symmetric error on each qubit.
+    Readout: symmetric error of probability readout_p on each qubit
+    (default 0.20).
     """
     noise_model = NoiseModel()
 
