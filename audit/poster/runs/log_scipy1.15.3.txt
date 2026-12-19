@@ -1,0 +1,56 @@
+Environment: {'python': '3.13.18', 'platform': 'Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39', 'packages': {'qiskit': '2.1.2', 'qiskit-aer': '0.17.2', 'qiskit-ibm-runtime': '0.41.1', 'numpy': '2.3.3', 'scipy': '1.15.3', 'matplotlib': '3.10.6'}}
+
+=== Check 1: Hamiltonian sign (1 qubit) ===
+[PASS] 1_hamiltonian_sign: build_hamiltonian() = ['Z'] coeffs [1.0] (H=+Z). Lowest eigenvalue -1 with eigenvector |1>; <H>(theta=pi) = -1.000000. VQE from theta=1.0 -> theta=3.141702 (pi=3.141593), E=-0.999999994, 24 evals.
+
+=== Check 2: what the 'depolarizing' model actually is ===
+[PASS] 2a_noise_model_has_three_errors: Both build_noisy_simulator()s compose depolarizing + thermal relaxation (T1=100us, T2=80us) on gates and add a symmetric readout error. 1q: dep p=0.01 + thermal(50ns) on rx/ry/h/sdg; transpiled circuit is {'rx': 1, 'measure': 1} so the gate error does hit the rx. 2q: dep 0.005 + thermal(50ns) on ry/rz, dep 0.02 + thermal(300ns) on cx. It is not a pure depolarizing model.
+[FAIL] 2b_docstring_matches_code_2q: Docstring says 'Readout: 2% symmetric error' but the function uses readout_p (default 0.2); rates 5/10/15/20% were passed in for Figs 5-8. Not changed (report only).
+  Fig 1 (r=0.05): all=5.495%  readout=5.0pp  gates=0.550pp  interaction=-0.055pp  -> readout explains 91.0% of it
+  Fig 2 (r=0.10): all=10.440%  readout=10.0pp  gates=0.550pp  interaction=-0.110pp  -> readout explains 95.8% of it
+  Fig 3 (r=0.15): all=15.385%  readout=15.0pp  gates=0.550pp  interaction=-0.165pp  -> readout explains 97.5% of it
+  Fig 4 (r=0.20): all=20.330%  readout=20.0pp  gates=0.550pp  interaction=-0.220pp  -> readout explains 98.4% of it
+[INFO] 2c_decomposition_1q: Gate errors (dep+thermal) alone leak 0.550% into |0> at theta_opt; the rest is the readout rate itself. Readout explains >= 91.0% of the leakage at every readout rate.
+
+=== Check 3: degenerate 2-qubit ground state ===
+[PASS] 3a_ground_state_degenerate: H = Z(x)Z is diagonal with energies {'00': 1.0, '01': -1.0, '10': -1.0, '11': 1.0}: |01> and |10> are both -1, so any a|01> + b|10> is a ground state.
+  script x0 (seed 42): E=-0.999999999 after 139 evals, P={'00': 0.0, '01': 0.0001, '10': 0.9999, '11': 0.0}
+  multistart uniform(0.1,0.5), seeds 0-49: {'|10>': 50}
+  multistart uniform(0,2pi), seeds 0-49: {'superposition': 27, '|10>': 13, '|01>': 10}
+[INFO] 3b_which_ground_state: scipy 1.15.3: from the script's x0 (seed 42) COBYLA reaches E=-1.000000 with P(|01>)=0.0001, P(|10>)=0.9999 -> |10>. Over 50 seeds, x0~U(0.1,0.5): {'|10>': 50}; x0~U(0,2pi): {'superposition': 27, '|10>': 13, '|01>': 10}.
+
+=== Check 4: fake backends ignore the readout setting ===
+  FakeManilaV2: circuit mapped to physical qubit 3, ops {'rz': 3, 'sx': 2, 'measure': 1}
+  properties: readout_error=0.0144, P(1|0)=0.0084, P(0|1)=0.0204
+  Aer noise model readout matrix on q3: [[0.9856, 0.014399999999999968], [0.014399999999999968, 0.9856]]
+  FakeSherbrooke: mapped to physical qubits [123, 124]: q123 readout=0.0078, q124 readout=0.0042
+[PASS] 4a_fake_builders_take_no_readout: build_fake_simulator() takes no arguments in both scripts and returns AerSimulator.from_backend(backend); the readout rate never reaches it.
+[PASS] 4c_manila_readout_about_1pct: Transpiler places the 1q circuit on FakeManilaV2 physical qubit 3; its calibrated readout_error is 1.44% (P(1|0)=0.84%, P(0|1)=2.04%). Aer uses the symmetric 1.44% value. Device average over 5 qubits is 3.73%. Criterion: within 0.5 pp of 1%.
+
+=== Figures 1-4 (1 qubit) and 5-8 (2 qubits), energies, reproduction ===
+  Fig 1: noisy P0=5.86±1.03%  fake P0=1.43±0.32%  E noisy=-0.8828±0.0205
+  Fig 5: P10 noisy=0.871 fake=0.982 | P01+P10 noisy=0.882 fake=0.984 | E noisy=-0.7638±0.0133 fake=-0.9676±0.0066
+  Fig 2: noisy P0=10.66±1.24%  fake P0=1.43±0.32%  E noisy=-0.7867±0.0247
+  Fig 6: P10 noisy=0.784 fake=0.982 | P01+P10 noisy=0.803 fake=0.984 | E noisy=-0.6061±0.0134 fake=-0.9676±0.0066
+  Fig 3: noisy P0=15.68±1.58%  fake P0=1.43±0.32%  E noisy=-0.6863±0.0316
+  Fig 7: P10 noisy=0.699 fake=0.982 | P01+P10 noisy=0.731 fake=0.984 | E noisy=-0.4627±0.0147 fake=-0.9676±0.0066
+  Fig 4: noisy P0=20.56±1.62%  fake P0=1.43±0.32%  E noisy=-0.5888±0.0324
+  Fig 8: P10 noisy=0.621 fake=0.982 | P01+P10 noisy=0.671 fake=0.984 | E noisy=-0.3413±0.0213 fake=-0.9676±0.0066
+[PASS] 0_replica_matches_script: The audit's per-repetition sampler gives the same numbers as the scripts' build_histogram_data for the same seed.
+[PASS] 4b_fake_bars_constant_across_readout: Same seed at every readout rate: FakeManilaV2 P(|0>) = [1.43, 1.43, 1.43, 1.43]% and FakeSherbrooke P(|10>) = [0.9824, 0.9824, 0.9824, 0.9824] are bit-identical across 5/10/15/20%, while the noisy model moves [5.86, 10.66, 15.68, 20.56]%. With a different seed per rate the FakeManilaV2 values are [1.33, 1.43, 1.47, 1.58]% (shot noise only).
+[INFO] 5_energies: Mean +/- std of <H> over 20 repetitions recorded for every method/rate (see tables).
+[PASS] 6_reproduction_1q: 8/8 poster percentages within one std of the audit's seeded rerun.
+
+=== Seed spread (1 qubit, 100 master seeds per rate) ===
+  r=0.05: noisy mean-of-20 range 5.28-5.75% (5-95%), fake 1.38-1.60%
+  r=0.10: noisy mean-of-20 range 10.04-10.82% (5-95%), fake 1.38-1.60%
+  r=0.15: noisy mean-of-20 range 14.99-15.81% (5-95%), fake 1.38-1.60%
+  r=0.20: noisy mean-of-20 range 19.88-20.80% (5-95%), fake 1.38-1.60%
+
+=== Poster's qualitative claims ===
+[PASS] 7a_10_dominates_noiseless: Exact P(|10>)=0.9999, P(|01>)=0.0001 at the VQE optimum (scipy 1.15.3; lands on |10>).
+[PASS] 7b_depolarizing_largest_deviation: Total-variation distance from exact, noisy vs FakeSherbrooke: Fig 5 0.129 vs 0.018, Fig 6 0.216 vs 0.018, Fig 7 0.300 vs 0.018, Fig 8 0.379 vs 0.018
+[PASS] 7c_2q_correct_state_decreases_with_readout: Noisy model P(|10>) = [0.871, 0.784, 0.699, 0.621] (decreasing). FakeSherbrooke [0.982, 0.982, 0.982, 0.982] is flat: the conclusion holds for the hand-built model only.
+[PASS] 7d_1q_bitflip_increases_with_readout: Noisy model P(|0>) = [5.86, 10.66, 15.68, 20.56]% (increasing). FakeManilaV2 does not change with the setting (Check 4).
+
+Wrote audit/poster/runs/results_scipy1.15.3.json in 927s
