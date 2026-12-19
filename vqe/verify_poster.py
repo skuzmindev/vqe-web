@@ -222,8 +222,10 @@ def split_matched_point(x_native, ansatz, plist, target_p10):
     P01 and P10 depend on that split. To test the poster's per-bitstring noisy
     numbers anyway, this point is found by COBYLA on
     <Z⊗Z> + 10 (P10 - target)^2 starting from the script's own optimum, using
-    the script's exact_expectation and _exact_probs. All 8 angles stay generic,
-    so the transpiled circuit has the same gates as at the native optimum.
+    the script's exact_expectation and _exact_probs. Gate noise depends on
+    the angles and on which gates survive transpile, so this point is not a
+    copy of the poster's circuit: check B2.2q-applied reports its gates and
+    B5 reports both points.
     """
 
     def obj(x):
@@ -448,12 +450,12 @@ def checks_B2(r1, r2):
     ops_n = dict(r2["points"]["native"]["compiled_noisy"].count_ops())
     ops_m = dict(r2["points"]["matched"]["compiled_noisy"].count_ops())
     check("B2.2q-applied", "B2",
-          "The transpiled 2q circuit keeps CX and all 4 RY, so gate noise is applied; "
-          "same gates at the native and split-matched points",
-          ops_n.get("cx") == 1 and ops_n.get("ry") == 4 and ops_n == ops_m,
+          "The transpiled 2q circuit keeps CX and all 4 RY at both points, so gate "
+          "noise is applied",
+          all(o.get("cx") == 1 and o.get("ry") == 4 for o in (ops_n, ops_m)),
           f"native {ops_n}; split-matched {ops_m}",
-          "cx:1, ry:4 (the 2 Rz just before measurement are diagonal and "
-          "transpile drops them, so their noise is never applied)")
+          "cx:1, ry:4 each. Of the 4 Rz, transpile drops the 2 just before "
+          "measurement (diagonal) and any with angle ~0, and their noise is never applied")
     # Readout matrices
     ok, seen = True, []
     for mod in (m1, m2):
@@ -654,16 +656,21 @@ def checks_B5(r1, r2):
         zex = ex["0"] - ex["1"]
         rows["1q"].append(dict(p=p, z=z, std=std, zc=zc, semc=semc, zex=zex,
                                zcex=zex / (1 - 2 * p), claim=CLAIM_Z_1Q[p]))
-        d = r2["points"]["matched"]["data"][p]
-        z2, std2, zc2, semc2 = z_from(d, p, 2)
-        ex2 = r2["points"]["matched"]["exact"][p]
-        zex2 = ex2["00"] + ex2["11"] - ex2["01"] - ex2["10"]
-        rows["2q"].append(dict(p=p, z=z2, std=std2, zc=zc2, semc=semc2, zex=zex2,
-                               zcex=zex2 / (1 - 2 * p) ** 2, claim=CLAIM_ZZ_2Q[p]))
+        for lbl in ("matched", "native"):
+            d = r2["points"][lbl]["data"][p]
+            z2, std2, zc2, semc2 = z_from(d, p, 2)
+            ex2 = r2["points"][lbl]["exact"][p]
+            zex2 = ex2["00"] + ex2["11"] - ex2["01"] - ex2["10"]
+            rows.setdefault(f"2q-{lbl}", []).append(
+                dict(p=p, z=z2, std=std2, zc=zc2, semc=semc2, zex=zex2,
+                     zcex=zex2 / (1 - 2 * p) ** 2, claim=CLAIM_ZZ_2Q[p]))
     z0_1 = r1["exact"][0.0]["0"] - r1["exact"][0.0]["1"]
-    e0 = r2["points"]["matched"]["exact"][0.0]
-    z0_2 = e0["00"] + e0["11"] - e0["01"] - e0["10"]
-    for key, n, z0 in (("1q", 1, z0_1), ("2q", 2, z0_2)):
+    z0s = {}
+    for lbl in ("matched", "native"):
+        e0 = r2["points"][lbl]["exact"][0.0]
+        z0s[lbl] = e0["00"] + e0["11"] - e0["01"] - e0["10"]
+    for key, n, z0 in (("1q", 1, z0_1), ("2q-matched", 2, z0s["matched"]),
+                       ("2q-native", 2, z0s["native"])):
         label = "<Z>" if n == 1 else "<Z⊗Z>"
         rs = rows[key]
         check(f"B5.claimed-{key}", "B5",
@@ -691,14 +698,16 @@ def checks_B5(r1, r2):
           f"exact {z0_1:.4f}; sampled " + ", ".join(f"{r['zc']:.3f}" for r in rows["1q"]),
           "-0.99")
     lo2, hi2 = -0.97, -0.95
-    check("B5.corrected-2q", "B5",
-          "Corrected <Z⊗Z> in -0.95 to -0.97 (exact value inside; each sampled value "
-          "within 2 SEM of the range)",
-          lo2 <= z0_2 <= hi2 and all(lo2 - 2 * r["semc"] <= r["zc"] <= hi2 + 2 * r["semc"]
-                                     for r in rows["2q"]),
-          f"exact {z0_2:.4f}; sampled " + ", ".join(f"{r['zc']:.3f}" for r in rows["2q"]),
-          "-0.97 to -0.95")
-    return dict(rows=rows, z0_1=z0_1, z0_2=z0_2)
+    for lbl in ("matched", "native"):
+        z0, rs = z0s[lbl], rows[f"2q-{lbl}"]
+        check(f"B5.corrected-2q-{lbl}", "B5",
+              f"Corrected <Z⊗Z> in -0.95 to -0.97 at the {lbl} point (exact value "
+              "inside; each sampled value within 2 SEM of the range)",
+              lo2 <= z0 <= hi2 and all(lo2 - 2 * r["semc"] <= r["zc"] <= hi2 + 2 * r["semc"]
+                                       for r in rs),
+              f"exact {z0:.4f}; sampled " + ", ".join(f"{r['zc']:.3f}" for r in rs),
+              "-0.97 to -0.95")
+    return dict(rows=rows, z0_1=z0_1, z0_2=z0s)
 
 
 def checks_B6(r1):
